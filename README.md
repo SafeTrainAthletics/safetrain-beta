@@ -20,7 +20,7 @@ The beta is invite only. Coaches and athletic trainers can ask to invite their t
 
 ## How the bot works
 
-- `bot/bot.js` replies to new issues and to the author's follow-ups (up to 5 replies per issue), using GitHub's free AI models and only the notes in `knowledge/`. Adding the `human-handling` label silences it on that issue.
+- `bot/bot.js` replies to new issues and to the author's follow-ups (up to 5 replies per issue), by posting the best-matching sections of the notes in `knowledge/` (no AI; GitHub retired its free models in July 2026). Setting `BOT_USE_MODEL=1` turns the old AI path back on if a model endpoint is added later. Adding the `human-handling` label silences it on that issue.
 - `bot/digest.js` runs every Monday: it saves every issue as a row in `data/feedback.csv`, totals in `data/summary.json`, and posts a "Beta digest" issue.
 - If the free daily limit runs out, the bot says so and labels the issue `needs-human`.
 - Run the tests with `npm test`.
