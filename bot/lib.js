@@ -69,12 +69,13 @@ async function callModel(messages, opts) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const res = await fetch(MODELS_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: 'Bearer ' + token },
       body: JSON.stringify({ model: MODEL, messages, temperature: 0.2, max_tokens: opts.maxTokens || 700, response_format: opts.json ? { type: 'json_object' } : undefined })
     });
     if (res.status === 429) { const e = new Error('rate_limited'); e.code = 'rate_limited'; if (attempt === 2) throw e; await new Promise((r) => setTimeout(r, 4000 * (attempt + 1))); continue; }
     if (!res.ok) { const e = new Error('model_error ' + res.status + ' ' + (await res.text()).slice(0, 200)); e.code = 'model_error'; throw e; }
-    const j = await res.json();
+    const raw = await res.text();
+    let j; try { j = JSON.parse(raw); } catch (_) { const e = new Error('model_bad_reply ' + res.status + ' ' + raw.slice(0, 120)); e.code = 'model_error'; throw e; }
     return (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
   }
 }
