@@ -16,8 +16,8 @@ function mockFetch(handler) {
 const ok = (j, status) => ({ ok: (status || 200) < 400, status: status || 200, json: async () => j, text: async () => JSON.stringify(j) });
 
 test('parses issue forms, blanks _No response_', () => {
-  const f = L.parseForm(formBody({ 'Your question': 'How do I log a drop set?', 'I use SafeSet as': 'Coach', 'Sport (optional)': '_No response_' }));
-  assert.equal(f['Your question'], 'How do I log a drop set?'); assert.equal(f['I use SafeSet as'], 'Coach'); assert.equal(f['Sport (optional)'], '');
+  const f = L.parseForm(formBody({ 'Your question': 'How do I log a drop set?', 'I use SafeTrain as': 'Coach', 'Sport (optional)': '_No response_' }));
+  assert.equal(f['Your question'], 'How do I log a drop set?'); assert.equal(f['I use SafeTrain as'], 'Coach'); assert.equal(f['Sport (optional)'], '');
 });
 
 test('retrieval finds the right sections', () => {
@@ -39,8 +39,8 @@ test('privacy check flags emails, phones, minor ages and injuries but not weight
 test('answers a new question, adds role label and footer', async () => {
   const calls = mockFetch((url) => url.includes('models.github.ai') ? ok({ choices: [{ message: { content: JSON.stringify({ reply: 'On the exercise card, tap Drop set.', labels: ['how-to', 'not-a-label'], needs_human: false }) } }] }) : ok({}));
   process.env.GITHUB_TOKEN = 't';
-  const ev = { issue: { number: 7, title: 'Question: drop sets', body: formBody({ 'Your question': 'How do I log a drop set?', 'I use SafeSet as': 'Coach' }), labels: [{ name: 'question' }, { name: 'bot' }], user: { login: 'amy' } } };
-  const r = await bot.run(ev, { repo: 'noahkopp/safeset-beta', knowledge: K });
+  const ev = { issue: { number: 7, title: 'Question: drop sets', body: formBody({ 'Your question': 'How do I log a drop set?', 'I use SafeTrain as': 'Coach' }), labels: [{ name: 'question' }, { name: 'bot' }], user: { login: 'amy' } } };
+  const r = await bot.run(ev, { repo: 'noahkopp/safetrain-beta', knowledge: K });
   assert.ok(r.posted);
   const post = calls.find((c) => c.url.endsWith('/issues/7/comments')); assert.match(post.body.body, /Drop set/); assert.match(post.body.body, /Automatic reply/);
   const lab = calls.find((c) => c.url.endsWith('/issues/7/labels')); assert.deepEqual(lab.body.labels.sort(), ['how-to', 'role:coach']);
@@ -49,7 +49,7 @@ test('answers a new question, adds role label and footer', async () => {
 
 test('flags personal details and still answers', async () => {
   const calls = mockFetch((url) => url.includes('models') ? ok({ choices: [{ message: { content: '{"reply":"Here is how.","labels":[],"needs_human":false}' } }] }) : ok({}));
-  const ev = { issue: { number: 8, title: 'Question', body: formBody({ 'Your question': "I'm 15, can I go to failure?", 'I use SafeSet as': 'Athlete on a team' }), labels: [{ name: 'bot' }, { name: 'question' }], user: { login: 'kid' } } };
+  const ev = { issue: { number: 8, title: 'Question', body: formBody({ 'Your question': "I'm 15, can I go to failure?", 'I use SafeTrain as': 'Athlete on a team' }), labels: [{ name: 'bot' }, { name: 'question' }], user: { login: 'kid' } } };
   await bot.run(ev, { repo: 'r/r', knowledge: K });
   const post = calls.find((c) => c.url.endsWith('/comments')); assert.match(post.body.body, /This page is public/);
   assert.ok(calls.find((c) => c.url.endsWith('/labels')).body.labels.includes('privacy-check'));
@@ -58,7 +58,7 @@ test('flags personal details and still answers', async () => {
 test('falls back politely when the free limit is hit', async () => {
   const calls = mockFetch((url) => url.includes('models') ? ok({ error: 'limit' }, 429) : ok({}));
   const real = global.setTimeout; global.setTimeout = (fn) => real(fn, 0);
-  const ev = { issue: { number: 9, title: 'Problem: x', body: formBody({ 'Where in the app': 'Workout logging', 'What happened': 'nothing saved', 'Device': 'iPhone', 'I use SafeSet as': 'Solo lifter' }), labels: [{ name: 'bot' }, { name: 'bug' }], user: { login: 'b' } } };
+  const ev = { issue: { number: 9, title: 'Problem: x', body: formBody({ 'Where in the app': 'Workout logging', 'What happened': 'nothing saved', 'Device': 'iPhone', 'I use SafeTrain as': 'Solo lifter' }), labels: [{ name: 'bot' }, { name: 'bug' }], user: { login: 'b' } } };
   const r = await bot.run(ev, { repo: 'r/r', knowledge: K }); global.setTimeout = real;
   assert.equal(r.fallback, 'rate_limited');
   assert.match(calls.find((c) => c.url.endsWith('/comments')).body.body, /free daily limit/);
@@ -82,7 +82,7 @@ test('stops after 5 bot replies on one issue', async () => {
 
 test('digest turns feedback forms into data', () => {
   const i = { number: 12, created_at: '2026-12-29T10:00:00Z', state: 'open', title: 'Feedback: good', labels: [{ name: 'feedback' }, { name: 'bot' }],
-    body: formBody({ 'I use SafeSet as': 'Coach', 'How easy is logging a workout?': '4', 'How useful is SafeSet for your training?': '5 - Very useful', 'Would you keep using it after the beta?': 'Yes', 'Features you used': '- [x] Workout logging\n- [ ] Tests\n- [X] Warm-ups', 'What should change first?': 'Faster search, "smart" defaults' }) };
+    body: formBody({ 'I use SafeTrain as': 'Coach', 'How easy is logging a workout?': '4', 'How useful is SafeTrain for your training?': '5 - Very useful', 'Would you keep using it after the beta?': 'Yes', 'Features you used': '- [x] Workout logging\n- [ ] Tests\n- [X] Warm-ups', 'What should change first?': 'Faster search, "smart" defaults' }) };
   const r = dg.rowOf(i); assert.equal(r.ease, 4); assert.equal(r.useful, 5); assert.equal(r.features_used, 'Workout logging; Warm-ups'); assert.equal(r.labels, 'feedback');
   const csv = dg.toCSV([r]); assert.match(csv.split('\n')[0], /^number,created,type/); assert.match(csv, /"Feedback: good"|Feedback: good/);
   const s = dg.summarize([r]); assert.equal(s.feedback.ease, 4); assert.equal(s.feedback.features['Warm-ups'], 1); assert.equal(s.byRole.Coach, 1);

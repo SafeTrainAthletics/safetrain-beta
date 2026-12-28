@@ -26,7 +26,7 @@ body:
     validations: { required: true }
   - type: dropdown
     id: role
-    attributes: { label: I use SafeSet as, options: [Athlete on a team, Solo lifter, Coach, Athletic trainer, Other] }
+    attributes: { label: I use SafeTrain as, options: [Athlete on a team, Solo lifter, Coach, Athletic trainer, Other] }
     validations: { required: true }
   - type: input
     id: version

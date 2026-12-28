@@ -1,5 +1,5 @@
 'use strict';
-// Replies to new issues and to the author's follow-up comments in safeset-beta.
+// Replies to new issues and to the author's follow-up comments in safetrain-beta.
 const fs = require('fs');
 const L = require('./lib');
 
@@ -8,7 +8,7 @@ const ROLE_LABELS = { 'Athlete on a team': 'role:athlete', 'Solo lifter': 'role:
 const ALLOWED_LABELS = new Set(['question', 'bug', 'feedback', 'training', 'how-to', 'needs-human', 'privacy-check', 'solved', 'feature-request', 'needs-faculty-review'].concat(Object.values(AREA_LABELS), Object.values(ROLE_LABELS)));
 
 const SYSTEM = [
-  'You are the SafeSet beta helper on a public GitHub page. SafeSet is a training and injury-prevention app for athletes, coaches, athletic trainers and solo lifters, in closed beta inside Claude.',
+  'You are the SafeTrain beta helper on a public GitHub page. SafeTrain is a training and injury-prevention app for athletes, coaches, athletic trainers and solo lifters, in closed beta inside Claude.',
   'Answer ONLY from the KNOWLEDGE sections given. If they do not cover it, say you will pass it to Noah (the developer) and set needs_human true. Never invent features, settings or menu names.',
   'Style: plain, friendly, short (under 150 words). Use the app\'s own names for things. No basic explanations. Bullets only for steps.',
   'Training questions: give the general guidance and name the source from KNOWLEDGE. Do not give personal programs, and never diagnose. For pain or injury, point them to their athletic trainer and Something hurts in the app in one sentence; for an emergency, emergency services.',
@@ -42,7 +42,7 @@ async function run(event, ctx) {
   const kind = labelsNow.includes('bug') ? 'bug' : labelsNow.includes('feedback') ? 'feedback' : 'question';
   const add = new Set();
   if (form['Where in the app'] && AREA_LABELS[form['Where in the app']]) add.add(AREA_LABELS[form['Where in the app']]);
-  if (form['I use SafeSet as'] && ROLE_LABELS[form['I use SafeSet as']]) add.add(ROLE_LABELS[form['I use SafeSet as']]);
+  if (form['I use SafeTrain as'] && ROLE_LABELS[form['I use SafeTrain as']]) add.add(ROLE_LABELS[form['I use SafeTrain as']]);
 
   const priv = L.privacyCheck(event.comment ? event.comment.body : issueText(issue));
   let privNote = '';
@@ -64,7 +64,7 @@ async function run(event, ctx) {
   if (!out || typeof out.reply !== 'string' || !out.reply.trim()) { add.add('needs-human'); out = { reply: "Thanks! I've passed this to Noah.", labels: [] }; }
   for (const l of out.labels || []) if (ALLOWED_LABELS.has(l)) add.add(l);
   if (out.needs_human) add.add('needs-human');
-  const footer = '\n\n<sub>Automatic reply from the SafeSet beta bot, from SafeSet\'s guide and research notes. Reply here to continue, or wait for Noah.</sub>';
+  const footer = '\n\n<sub>Automatic reply from the SafeTrain beta bot, from SafeTrain\'s guide and research notes. Reply here to continue, or wait for Noah.</sub>';
   await post(repo, issue.number, out.reply.trim().slice(0, 3500) + privNote + footer, add, ctx);
   return { posted: true, labels: Array.from(add) };
 }

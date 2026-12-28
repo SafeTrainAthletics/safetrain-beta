@@ -1,7 +1,7 @@
-# Using SafeSet
+# Using SafeTrain
 
 ## Getting in
-SafeSet runs inside Claude during the beta. Open the link from your invite email and sign in with a free Claude account. Your data saves only while signed in. New accounts answer a few setup questions (name, role, team or solo, goal). A short tutorial runs once; replay it any time from the menu (three bars, top right) under How it works.
+SafeTrain runs inside Claude during the beta. Open the link from your invite email and sign in with a free Claude account. Your data saves only while signed in. New accounts answer a few setup questions (name, role, team or solo, goal). A short tutorial runs once; replay it any time from the menu (three bars, top right) under How it works.
 
 ## Home screen
 Home shows your week strip, plan, goals and results. Tap Edit this screen at the bottom to add anything from the menu to Home (sleep, muscle map, tests guide and more), reorder cards, or remove them. Everything stays in the menu too.
@@ -10,7 +10,7 @@ Home shows your week strip, plan, goals and results. Tap Edit this screen at the
 Open the Diary (or tap the plus) and tap Begin workout. Before you start you see what is still recovering and a warm-up for today's session type. Tap Begin workout to start the timer and the workout screen. While a workout is open the Diary shows only the workout; tap Show the rest of the Diary for water, sleep and tests.
 
 ## Session types and warm-ups
-Pick today's session: Push, Pull, Legs, Upper, Lower or Full body. SafeSet suggests one from your plan, from what you normally do on this weekday ("Normally, you do Pull on Sundays"), or from what is most recovered. The warm-up lists easy cardio, drills that fit your sport and the day, and ramp-up sets with real weights for your main lift. Ramp-up sets are not logged and don't count on the muscle map. During the workout the warm-up becomes a checklist that folds away after your first set.
+Pick today's session: Push, Pull, Legs, Upper, Lower or Full body. SafeTrain suggests one from your plan, from what you normally do on this weekday ("Normally, you do Pull on Sundays"), or from what is most recovered. The warm-up lists easy cardio, drills that fit your sport and the day, and ramp-up sets with real weights for your main lift. Ramp-up sets are not logged and don't count on the muscle map. During the workout the warm-up becomes a checklist that folds away after your first set.
 
 ## Custom session types
 Under the session buttons tap + Create my own session type. Name it (for example Push + biceps), pick the muscles (the + Push muscles, + Pull muscles and + Legs muscles buttons fill a group at once), and optionally pick its main lift. It becomes its own button and drives the warm-up and recovery note. Tap Edit under the buttons to change or delete it. Up to 30.
@@ -25,7 +25,7 @@ After a set, tap how many more good reps you could have done: Failure, 1, 2, 3 o
 Search for the exercise; if it isn't in the library, tap Create "name" as my own exercise (or choose Create my own exercise from the category list). Add its movement type, equipment, main muscles, helper muscles (count as half a set), one side at a time, and private form cues. It saves when you log its first set. Tap Edit exercise details to change it later.
 
 ## Rest timer
-The rest timer starts after each set: 2 minutes for heavy free-weight lifts, 90 seconds for everything else. Use +30 or Skip, or set a length per exercise under More options. During the beta the timer only runs while SafeSet is open on screen (no lock-screen timer yet).
+The rest timer starts after each set: 2 minutes for heavy free-weight lifts, 90 seconds for everything else. Use +30 or Skip, or set a length per exercise under More options. During the beta the timer only runs while SafeTrain is open on screen (no lock-screen timer yet).
 
 ## Ending a workout
 Tap End workout to save it, or Cancel workout (tap twice) to throw it away. After saving, new bests show at the top of the Diary. Past workouts are in the small Past workouts menu in the Diary: tap it to see the table and each date.
@@ -55,7 +55,7 @@ Turn on a friend card under Friends to share your nickname, days trained this we
 Tap drinks as you go or enter a day total; log sleep hours and quality. These are context for you, not scores.
 
 ## Teams, codes and staff
-Athletes join a team with the team code from their coach or athletic trainer (Settings, Team or program). Coaches and athletic trainers request staff access in Settings; the SafeSet owner approves it. Staff see the Athletes table, can open each athlete, set team goals and max out days, and manage join codes. Making a new code only affects people who join after.
+Athletes join a team with the team code from their coach or athletic trainer (Settings, Team or program). Coaches and athletic trainers request staff access in Settings; the SafeTrain owner approves it. Staff see the Athletes table, can open each athlete, set team goals and max out days, and manage join codes. Making a new code only affects people who join after.
 
 ## Under 18 athletes
 Athletes under 18 need a parent or guardian to agree by email. The athlete sends the email from the app, the parent replies YES with the code, and staff confirm in the athlete's page. Until then the athlete is held out.

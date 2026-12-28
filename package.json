@@ -1,1 +1,1 @@
-{ "name": "safeset-beta", "private": true, "scripts": { "test": "node --test test/*.test.js" } }
+{ "name": "safetrain-beta", "private": true, "scripts": { "test": "node --test test/*.test.js" } }

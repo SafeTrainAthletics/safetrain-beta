@@ -8,7 +8,7 @@ body:
       value: This page is public. Leave out names, ages and health details.
   - type: dropdown
     id: role
-    attributes: { label: I use SafeSet as, options: [Athlete on a team, Solo lifter, Coach, Athletic trainer, Other] }
+    attributes: { label: I use SafeTrain as, options: [Athlete on a team, Solo lifter, Coach, Athletic trainer, Other] }
     validations: { required: true }
   - type: dropdown
     id: ease
@@ -16,7 +16,7 @@ body:
     validations: { required: true }
   - type: dropdown
     id: useful
-    attributes: { label: How useful is SafeSet for your training?, options: ["5 - Very useful", "4", "3", "2", "1 - Not useful"] }
+    attributes: { label: How useful is SafeTrain for your training?, options: ["5 - Very useful", "4", "3", "2", "1 - Not useful"] }
     validations: { required: true }
   - type: dropdown
     id: again

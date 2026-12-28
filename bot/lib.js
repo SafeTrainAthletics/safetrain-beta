@@ -1,5 +1,5 @@
 'use strict';
-// Shared helpers for the SafeSet beta bot. No dependencies: Node 20+ (global fetch).
+// Shared helpers for the SafeTrain beta bot. No dependencies: Node 20+ (global fetch).
 const fs = require('fs');
 const path = require('path');
 

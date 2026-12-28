@@ -16,8 +16,8 @@ function rowOf(issue) {
   const f = L.parseForm(issue.body);
   return {
     number: issue.number, created: String(issue.created_at || '').slice(0, 10), type: typeOf(labels), state: issue.state,
-    role: f['I use SafeSet as'] || '', area: f['Where in the app'] || '', device: f['Device'] || '', sport: f['Sport (optional)'] || '',
-    ease: num(f['How easy is logging a workout?']), useful: num(f['How useful is SafeSet for your training?']), keep_using: f['Would you keep using it after the beta?'] || '',
+    role: f['I use SafeTrain as'] || '', area: f['Where in the app'] || '', device: f['Device'] || '', sport: f['Sport (optional)'] || '',
+    ease: num(f['How easy is logging a workout?']), useful: num(f['How useful is SafeTrain for your training?']), keep_using: f['Would you keep using it after the beta?'] || '',
     features_used: checked(f['Features you used']).join('; '), labels: labels.filter((l) => l !== 'bot').join('; '), title: issue.title || '',
     _text: [f['What should change first?'], f['What happened'], f['Your question'], f['What works best?']].filter(Boolean).join(' | ').slice(0, 400)
   };
@@ -52,7 +52,7 @@ async function main() {
   if (recent.length) {
     try {
       const txt = recent.map((r) => '#' + r.number + ' [' + r.type + (r.area ? ', ' + r.area : '') + '] ' + r.title + ': ' + r._text).join('\n').slice(0, 6000);
-      themes = await L.callModel([{ role: 'system', content: 'Summarize beta feedback for the developer of SafeSet, a training app. Plain bullets, at most 6, most important first, each naming the issue numbers it comes from. Only what the items say. No intro.' }, { role: 'user', content: txt }], { maxTokens: 500 });
+      themes = await L.callModel([{ role: 'system', content: 'Summarize beta feedback for the developer of SafeTrain, a training app. Plain bullets, at most 6, most important first, each naming the issue numbers it comes from. Only what the items say. No intro.' }, { role: 'user', content: txt }], { maxTokens: 500 });
     } catch (e) { themes = '_The free AI summary was not available this week (' + (e.code || 'error') + ')._'; }
   }
   const f = sum.feedback;

@@ -1,5 +1,5 @@
 name: Ask a question
-description: How to use SafeSet, or a training question. The bot answers in a minute or two.
+description: How to use SafeTrain, or a training question. The bot answers in a minute or two.
 title: "Question: "
 labels: ["question", "bot"]
 body:
@@ -12,7 +12,7 @@ body:
     validations: { required: true }
   - type: dropdown
     id: role
-    attributes: { label: I use SafeSet as, options: [Athlete on a team, Solo lifter, Coach, Athletic trainer, Other] }
+    attributes: { label: I use SafeTrain as, options: [Athlete on a team, Solo lifter, Coach, Athletic trainer, Other] }
     validations: { required: true }
   - type: input
     id: sport

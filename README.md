@@ -1,22 +1,22 @@
-# SafeSet beta
+# SafeTrain Athletics beta
 
-Help, bug reports and feedback for the SafeSet closed beta. SafeSet is a training and injury-prevention app for athletes, coaches, athletic trainers and solo lifters.
+Help, bug reports and feedback for the SafeTrain Athletics closed beta. SafeTrain is a training and injury-prevention app for athletes, coaches, athletic trainers and solo lifters.
 
-**This page is public.** Use a nickname and leave out names, emails, ages, injuries and other health details. Your SafeSet data is never posted here, and the bot can't see it.
+**This page is public.** Use a nickname and leave out names, emails, ages, injuries and other health details. Your SafeTrain data is never posted here, and the bot can't see it.
 
 ## Get help or give feedback
 
-- [Ask a question](../../issues/new?template=1-question.yml): how to use SafeSet, or a training question
+- [Ask a question](../../issues/new?template=1-question.yml): how to use SafeTrain, or a training question
 - [Report a problem](../../issues/new?template=2-bug.yml): something isn't working
 - [Share feedback](../../issues/new?template=3-feedback.yml): what works and what should change
 
-A bot answers within a minute or two from SafeSet's guide and research notes. Reply on your issue to keep going. Anything it can't answer goes to Noah, the developer. You need a free GitHub account to post.
+A bot answers within a minute or two from SafeTrain's guide and research notes. Reply on your issue to keep going. Anything it can't answer goes to Noah, the developer. You need a free GitHub account to post.
 
-**Something hurts or an emergency?** Use "Something hurts" in SafeSet so your athletic trainer sees it. For emergencies, call emergency services.
+**Something hurts or an emergency?** Use "Something hurts" in SafeTrain so your athletic trainer sees it. For emergencies, call emergency services.
 
 ## Joining the beta
 
-The beta is invite only. Coaches and athletic trainers can ask to invite their teams from SafeSet (Team tools › Invite your team).
+The beta is invite only. Coaches and athletic trainers can ask to invite their teams from SafeTrain (Team tools › Invite your team).
 
 ## How the bot works
 
