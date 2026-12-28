@@ -56,10 +56,11 @@ async function run(event, ctx) {
   let out;
   try { out = L.parseJSON(await L.callModel(messages, { json: true })); }
   catch (e) {
+    console.error('model call failed:', e && e.message, e && e.cause ? String(e.cause) : '');
     add.add('needs-human');
     const msg = e.code === 'rate_limited' ? 'The helper bot is at its free daily limit, so Noah will reply instead. Thanks for your patience.' : 'The helper bot could not answer just now, so Noah will reply instead.';
     await post(repo, issue.number, msg + privNote, add, ctx);
-    return { posted: true, fallback: e.code || 'error' };
+    return { posted: true, fallback: e.code || 'error', detail: String(e && e.message).slice(0, 200) };
   }
   if (!out || typeof out.reply !== 'string' || !out.reply.trim()) { add.add('needs-human'); out = { reply: "Thanks! I've passed this to Noah.", labels: [] }; }
   for (const l of out.labels || []) if (ALLOWED_LABELS.has(l)) add.add(l);
