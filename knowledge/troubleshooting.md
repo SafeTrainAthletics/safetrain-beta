@@ -1,10 +1,10 @@
 # Troubleshooting
 
 ## The link says private, page not found, or asks for access
-During the beta SafeTrain is invite only. Open the invite email's link while signed in to Claude (any email can accept the invite with the link). Invites expire after 30 days if not accepted. If it still fails, ask whoever invited you, or Noah, to send a new invite. Updates to the app don't remove accepted invites.
+Go to https://safetrainathletics.github.io and sign in, or tap Create an account. If it says your email and password don't match, use Forgot password? and check your inbox (and spam) for the reset link. To join a team, enter the team code your coach or athletic trainer gave you under Team or program. Coaches and athletic trainers ask for staff access in the menu; Noah approves it.
 
 ## My workout or data didn't save
-SafeTrain saves only while you're signed in to Claude and have access. Check you're signed in in the same browser, then reload. A workout in progress is kept on the device until you tap End workout. If data still doesn't save, report a problem with the area and your device.
+SafeTrain saves to your account while you're signed in and online. Check the bottom of the page says Signed in as your email, then reload. A workout in progress is kept on the device until you tap End workout. If data still doesn't save, report a problem with the area and your device.
 
 ## My coach invited me but I don't see the team
 Access to the app and joining a team are separate steps. After opening SafeTrain, enter the team code under Settings, Team or program. Codes look like XXXXX-XXXXX. If the code is refused, ask your coach for the current one: a new code replaces the old one.

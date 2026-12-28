@@ -1,7 +1,7 @@
 # Using SafeTrain
 
 ## Getting in
-SafeTrain runs inside Claude during the beta. Open the link from your invite email and sign in with a free Claude account. Your data saves only while signed in. New accounts answer a few setup questions (name, role, team or solo, goal). A short tutorial runs once; replay it any time from the menu (three bars, top right) under How it works.
+Open SafeTrain at https://safetrainathletics.github.io and tap Create an account (your email and a password, 8+ characters). Use Forgot password? on the sign-in screen to reset it. Sign out is at the bottom of the page. Your data saves to your account, so it follows you to any device. New accounts answer a few setup questions (name, role, team or solo, goal). A short tutorial runs once; replay it any time from the menu (three bars, top right) under How it works.
 
 ## Home screen
 Home shows your week strip, plan, goals and results. Tap Edit this screen at the bottom to add anything from the menu to Home (sleep, muscle map, tests guide and more), reorder cards, or remove them. Everything stays in the menu too.
