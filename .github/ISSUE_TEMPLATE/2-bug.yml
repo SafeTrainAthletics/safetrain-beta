@@ -1,0 +1,33 @@
+name: Report a problem
+description: Something isn't working. The bot helps troubleshoot and sends it on to the developer.
+title: "Problem: "
+labels: ["bug", "bot"]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Leave out names, emails, ages and health details. Screenshots are welcome if they show none of that.
+  - type: dropdown
+    id: area
+    attributes: { label: Where in the app, options: [Signing in or access, Home, Workout logging, Plans and goals, Tests, Muscle or recovery map, Something hurts, Messages, Friends or leaderboards, Team tools (coach or athletic trainer), Settings, Other] }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, placeholder: "I tapped Log set and nothing saved." }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to make it happen again, placeholder: "1. Begin workout 2. ..." }
+  - type: dropdown
+    id: device
+    attributes: { label: Device, options: [iPhone, Android phone, iPad or tablet, Mac, Windows PC, Chromebook, Other] }
+    validations: { required: true }
+  - type: dropdown
+    id: role
+    attributes: { label: I use SafeSet as, options: [Athlete on a team, Solo lifter, Coach, Athletic trainer, Other] }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: App version (filled in when you come from the app) }

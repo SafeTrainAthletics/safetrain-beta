@@ -1,0 +1,19 @@
+name: Ask a question
+description: How to use SafeSet, or a training question. The bot answers in a minute or two.
+title: "Question: "
+labels: ["question", "bot"]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Use a nickname and leave out names, ages, injuries and other health details.
+  - type: textarea
+    id: question
+    attributes: { label: Your question, placeholder: "How do I log a drop set?" }
+    validations: { required: true }
+  - type: dropdown
+    id: role
+    attributes: { label: I use SafeSet as, options: [Athlete on a team, Solo lifter, Coach, Athletic trainer, Other] }
+    validations: { required: true }
+  - type: input
+    id: sport
+    attributes: { label: Sport (optional), placeholder: "Soccer" }

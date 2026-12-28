@@ -1,0 +1,13 @@
+name: Set up labels
+on: { workflow_dispatch: {}, push: { paths: [".github/labels.json"] } }
+permissions: { issues: write, contents: read }
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node -e '
+          const L=require("./bot/lib");const labs=require("./.github/labels.json");const repo=process.env.GITHUB_REPOSITORY;
+          (async()=>{for(const l of labs){try{await L.gh("POST","/repos/"+repo+"/labels",l);console.log("made",l.name)}catch(e){await L.gh("PATCH","/repos/"+repo+"/labels/"+encodeURIComponent(l.name),{color:l.color,description:l.description});console.log("updated",l.name)}}})().catch(e=>{console.error(e);process.exit(1)})'
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }

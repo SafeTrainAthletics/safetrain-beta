@@ -1,0 +1,83 @@
+'use strict';
+// Replies to new issues and to the author's follow-up comments in safeset-beta.
+const fs = require('fs');
+const L = require('./lib');
+
+const AREA_LABELS = { 'Signing in or access': 'area:access', Home: 'area:home', 'Workout logging': 'area:workout', 'Plans and goals': 'area:plans', Tests: 'area:tests', 'Muscle or recovery map': 'area:map', 'Something hurts': 'area:complaints', Messages: 'area:messages', 'Friends or leaderboards': 'area:social', 'Team tools (coach or athletic trainer)': 'area:staff', Settings: 'area:settings', Other: 'area:other' };
+const ROLE_LABELS = { 'Athlete on a team': 'role:athlete', 'Solo lifter': 'role:solo', Coach: 'role:coach', 'Athletic trainer': 'role:at', Other: 'role:other' };
+const ALLOWED_LABELS = new Set(['question', 'bug', 'feedback', 'training', 'how-to', 'needs-human', 'privacy-check', 'solved', 'feature-request', 'needs-faculty-review'].concat(Object.values(AREA_LABELS), Object.values(ROLE_LABELS)));
+
+const SYSTEM = [
+  'You are the SafeSet beta helper on a public GitHub page. SafeSet is a training and injury-prevention app for athletes, coaches, athletic trainers and solo lifters, in closed beta inside Claude.',
+  'Answer ONLY from the KNOWLEDGE sections given. If they do not cover it, say you will pass it to Noah (the developer) and set needs_human true. Never invent features, settings or menu names.',
+  'Style: plain, friendly, short (under 150 words). Use the app\'s own names for things. No basic explanations. Bullets only for steps.',
+  'Training questions: give the general guidance and name the source from KNOWLEDGE. Do not give personal programs, and never diagnose. For pain or injury, point them to their athletic trainer and Something hurts in the app in one sentence; for an emergency, emergency services.',
+  'Bugs: suggest the fixes from KNOWLEDGE that match, then ask whether that fixed it. Set needs_human true unless a listed fix clearly explains it.',
+  'Feedback: thank them in one sentence, reflect the main point in a few words, and ask one short follow-up question only if their top change is unclear.',
+  'Return JSON only: {"reply": string (markdown), "labels": string[] (from: how-to, training, feature-request, needs-human, solved, needs-faculty-review), "needs_human": boolean}. Use needs-faculty-review when you answered a training question.'
+].join('\n');
+
+function issueText(issue) { return (issue.title || '') + '\n\n' + (issue.body || ''); }
+
+async function run(event, ctx) {
+  const repo = ctx.repo; // "owner/name"
+  const issue = event.issue;
+  if (!issue || issue.pull_request) return { skipped: 'not an issue' };
+  const labelsNow = (issue.labels || []).map((l) => (typeof l === 'string' ? l : l.name));
+  if (!labelsNow.includes('bot')) return { skipped: 'no bot label' };
+  if (labelsNow.includes('human-handling')) return { skipped: 'human is handling' };
+
+  let thread = [];
+  if (event.comment) {
+    const c = event.comment;
+    if (c.user && (c.user.type === 'Bot' || c.user.login === L.BOT_LOGIN)) return { skipped: 'bot comment' };
+    if (!issue.user || c.user.login !== issue.user.login) return { skipped: 'not the author' };
+    const comments = await L.gh('GET', '/repos/' + repo + '/issues/' + issue.number + '/comments?per_page=50');
+    const mine = comments.filter((x) => x.user && x.user.login === L.BOT_LOGIN).length;
+    if (mine >= L.MAX_BOT_REPLIES) return { skipped: 'reply limit' };
+    thread = comments.slice(-6).map((x) => ({ role: x.user && x.user.login === L.BOT_LOGIN ? 'assistant' : 'user', content: String(x.body || '').slice(0, 1500) }));
+  }
+
+  const form = L.parseForm(issue.body);
+  const kind = labelsNow.includes('bug') ? 'bug' : labelsNow.includes('feedback') ? 'feedback' : 'question';
+  const add = new Set();
+  if (form['Where in the app'] && AREA_LABELS[form['Where in the app']]) add.add(AREA_LABELS[form['Where in the app']]);
+  if (form['I use SafeSet as'] && ROLE_LABELS[form['I use SafeSet as']]) add.add(ROLE_LABELS[form['I use SafeSet as']]);
+
+  const priv = L.privacyCheck(event.comment ? event.comment.body : issueText(issue));
+  let privNote = '';
+  if (priv.length) { add.add('privacy-check'); privNote = '\n\n> This page is public. Your post looks like it includes ' + priv.join(' and ') + '. Please edit it out (the ··· menu on your post, then Edit).'; }
+
+  const query = (event.comment ? event.comment.body + '\n' : '') + issueText(issue);
+  const secs = L.retrieve(query, ctx.knowledge || L.loadKnowledge(), 5, 1400);
+  const kn = secs.map((s) => '## ' + s.title + '\n' + s.text).join('\n\n') || '(no matching sections)';
+  const messages = [{ role: 'system', content: SYSTEM }, { role: 'user', content: 'KNOWLEDGE:\n' + kn + '\n\nTYPE: ' + kind + '\n\nISSUE:\n' + issueText(issue).slice(0, 3000) }].concat(thread);
+
+  let out;
+  try { out = L.parseJSON(await L.callModel(messages, { json: true })); }
+  catch (e) {
+    add.add('needs-human');
+    const msg = e.code === 'rate_limited' ? 'The helper bot is at its free daily limit, so Noah will reply instead. Thanks for your patience.' : 'The helper bot could not answer just now, so Noah will reply instead.';
+    await post(repo, issue.number, msg + privNote, add, ctx);
+    return { posted: true, fallback: e.code || 'error' };
+  }
+  if (!out || typeof out.reply !== 'string' || !out.reply.trim()) { add.add('needs-human'); out = { reply: "Thanks! I've passed this to Noah.", labels: [] }; }
+  for (const l of out.labels || []) if (ALLOWED_LABELS.has(l)) add.add(l);
+  if (out.needs_human) add.add('needs-human');
+  const footer = '\n\n<sub>Automatic reply from the SafeSet beta bot, from SafeSet\'s guide and research notes. Reply here to continue, or wait for Noah.</sub>';
+  await post(repo, issue.number, out.reply.trim().slice(0, 3500) + privNote + footer, add, ctx);
+  return { posted: true, labels: Array.from(add) };
+}
+
+async function post(repo, n, body, labels, ctx) {
+  if (ctx.dry) { ctx.out = { body, labels: Array.from(labels) }; return; }
+  await L.gh('POST', '/repos/' + repo + '/issues/' + n + '/comments', { body });
+  if (labels.size) await L.gh('POST', '/repos/' + repo + '/issues/' + n + '/labels', { labels: Array.from(labels) });
+}
+
+module.exports = { run, SYSTEM };
+
+if (require.main === module) {
+  const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+  run(event, { repo: process.env.GITHUB_REPOSITORY }).then((r) => console.log(JSON.stringify(r))).catch((e) => { console.error(e); process.exit(1); });
+}

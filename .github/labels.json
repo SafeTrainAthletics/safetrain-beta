@@ -1,0 +1,152 @@
+[
+ {
+  "name": "question",
+  "color": "1d76db",
+  "description": ""
+ },
+ {
+  "name": "bug",
+  "color": "d73a4a",
+  "description": ""
+ },
+ {
+  "name": "feedback",
+  "color": "0e8a16",
+  "description": ""
+ },
+ {
+  "name": "bot",
+  "color": "ededed",
+  "description": "The bot answers this issue"
+ },
+ {
+  "name": "digest",
+  "color": "5319e7",
+  "description": ""
+ },
+ {
+  "name": "needs-human",
+  "color": "b60205",
+  "description": "The bot could not fully answer"
+ },
+ {
+  "name": "human-handling",
+  "color": "fbca04",
+  "description": "Noah is handling it; the bot stays quiet"
+ },
+ {
+  "name": "privacy-check",
+  "color": "e99695",
+  "description": "May include personal details to edit out"
+ },
+ {
+  "name": "solved",
+  "color": "0e8a16",
+  "description": ""
+ },
+ {
+  "name": "how-to",
+  "color": "c5def5",
+  "description": ""
+ },
+ {
+  "name": "training",
+  "color": "bfdadc",
+  "description": ""
+ },
+ {
+  "name": "feature-request",
+  "color": "a2eeef",
+  "description": ""
+ },
+ {
+  "name": "needs-faculty-review",
+  "color": "f9d0c4",
+  "description": "Training answer to check with faculty"
+ },
+ {
+  "name": "area:access",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:home",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:workout",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:plans",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:tests",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:map",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:complaints",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:messages",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:social",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:staff",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:settings",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "area:other",
+  "color": "c2e0c6",
+  "description": ""
+ },
+ {
+  "name": "role:athlete",
+  "color": "d4c5f9",
+  "description": ""
+ },
+ {
+  "name": "role:solo",
+  "color": "d4c5f9",
+  "description": ""
+ },
+ {
+  "name": "role:coach",
+  "color": "d4c5f9",
+  "description": ""
+ },
+ {
+  "name": "role:at",
+  "color": "d4c5f9",
+  "description": ""
+ },
+ {
+  "name": "role:other",
+  "color": "d4c5f9",
+  "description": ""
+ }
+]

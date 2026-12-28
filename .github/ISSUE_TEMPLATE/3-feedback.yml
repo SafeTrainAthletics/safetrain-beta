@@ -1,0 +1,42 @@
+name: Share feedback
+description: What works, what doesn't, what you'd add. Takes about two minutes.
+title: "Feedback: "
+labels: ["feedback", "bot"]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Leave out names, ages and health details.
+  - type: dropdown
+    id: role
+    attributes: { label: I use SafeSet as, options: [Athlete on a team, Solo lifter, Coach, Athletic trainer, Other] }
+    validations: { required: true }
+  - type: dropdown
+    id: ease
+    attributes: { label: How easy is logging a workout?, options: ["5 - Very easy", "4", "3", "2", "1 - Very hard"] }
+    validations: { required: true }
+  - type: dropdown
+    id: useful
+    attributes: { label: How useful is SafeSet for your training?, options: ["5 - Very useful", "4", "3", "2", "1 - Not useful"] }
+    validations: { required: true }
+  - type: dropdown
+    id: again
+    attributes: { label: Would you keep using it after the beta?, options: ["Yes", "Maybe", "No"] }
+    validations: { required: true }
+  - type: checkboxes
+    id: used
+    attributes:
+      label: Features you used
+      options: [{ label: Workout logging }, { label: Reps left and hard sets }, { label: Muscle or recovery map }, { label: Warm-ups }, { label: Plans or goals }, { label: Tests }, { label: Something hurts }, { label: Messages }, { label: Friends or leaderboards }, { label: Team tools }]
+  - type: textarea
+    id: best
+    attributes: { label: What works best? }
+  - type: textarea
+    id: fix
+    attributes: { label: What should change first? }
+    validations: { required: true }
+  - type: input
+    id: sport
+    attributes: { label: Sport (optional) }
+  - type: input
+    id: version
+    attributes: { label: App version (filled in when you come from the app) }
