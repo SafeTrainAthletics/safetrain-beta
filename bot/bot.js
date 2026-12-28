@@ -17,6 +17,22 @@ const SYSTEM = [
   'Return JSON only: {"reply": string (markdown), "labels": string[] (from: how-to, training, feature-request, needs-human, solved, needs-faculty-review), "needs_human": boolean}. Use needs-faculty-review when you answered a training question.'
 ].join('\n');
 
+/* Free answer with no AI: the best-matching sections of the knowledge base. */
+function kbReply(query, K, kind) {
+  const q = new Set(L.words(query));
+  const scored = K.map((sec) => { let sc = 0; for (const w of L.words(sec.title)) if (q.has(w)) sc += 2; for (const w of new Set(L.words(sec.text))) if (q.has(w)) sc += 1; return { sec, sc }; }).filter((x) => x.sc >= 3).sort((a, b) => b.sc - a.sc);
+  const trim = (t) => { const w = t.split(/\s+/); return w.length > 140 ? w.slice(0, 140).join(' ') + ' …' : t; };
+  if (kind === 'feedback') return { reply: 'Thanks for the feedback! Noah reads every one of these, and it goes into the weekly beta summary.', labels: [], needs_human: false };
+  const top = scored.slice(0, 2);
+  if (!top.length) return { reply: "Thanks! I couldn't find this in SafeTrain's guide, so I've passed it to Noah.", labels: [], needs_human: true };
+  const intro = kind === 'bug' ? "Sorry about that. These fixes from SafeTrain's guide might help:" : "Here's what SafeTrain's guide says:";
+  const body = top.map((x) => '**' + x.sec.title + '**\n\n' + trim(x.sec.text)).join('\n\n');
+  const ask = kind === 'bug' ? "\n\nDid that fix it? If not, reply here and Noah will take a look." : "\n\nDid that answer it? If not, reply here with more detail.";
+  const labels = [kind === 'bug' ? 'needs-human' : 'how-to'];
+  if (top.some((x) => x.sec.file === 'training.md')) labels.push('training', 'needs-faculty-review');
+  return { reply: intro + '\n\n' + body + ask, labels, needs_human: kind === 'bug' };
+}
+
 function issueText(issue) { return (issue.title || '') + '\n\n' + (issue.body || ''); }
 
 async function run(event, ctx) {
@@ -53,19 +69,17 @@ async function run(event, ctx) {
   const kn = secs.map((s) => '## ' + s.title + '\n' + s.text).join('\n\n') || '(no matching sections)';
   const messages = [{ role: 'system', content: SYSTEM }, { role: 'user', content: 'KNOWLEDGE:\n' + kn + '\n\nTYPE: ' + kind + '\n\nISSUE:\n' + issueText(issue).slice(0, 3000) }].concat(thread);
 
-  let out;
-  try { out = L.parseJSON(await L.callModel(messages, { json: true })); }
-  catch (e) {
-    console.error('model call failed:', e && e.message, e && e.cause ? String(e.cause) : '');
-    add.add('needs-human');
-    const msg = e.code === 'rate_limited' ? 'The helper bot is at its free daily limit, so Noah will reply instead. Thanks for your patience.' : 'The helper bot could not answer just now, so Noah will reply instead.';
-    await post(repo, issue.number, msg + privNote, add, ctx);
-    return { posted: true, fallback: e.code || 'error', detail: String(e && e.message).slice(0, 200) };
+  let out = null;
+  const useModel = ctx.useModel || process.env.BOT_USE_MODEL === '1';
+  if (useModel) {
+    try { out = L.parseJSON(await L.callModel(messages, { json: true })); }
+    catch (e) { console.error('model call failed:', e && e.message); out = null; }
   }
+  if (!out) out = kbReply(query, ctx.knowledge || L.loadKnowledge(), kind);
   if (!out || typeof out.reply !== 'string' || !out.reply.trim()) { add.add('needs-human'); out = { reply: "Thanks! I've passed this to Noah.", labels: [] }; }
   for (const l of out.labels || []) if (ALLOWED_LABELS.has(l)) add.add(l);
   if (out.needs_human) add.add('needs-human');
-  const footer = '\n\n<sub>Automatic reply from the SafeTrain beta bot, from SafeTrain\'s guide and research notes. Reply here to continue, or wait for Noah.</sub>';
+  const footer = '\n\n<sub>Automatic reply from the SafeTrain beta bot, from SafeTrain\'s guide. Reply here to continue, or wait for Noah.</sub>';
   await post(repo, issue.number, out.reply.trim().slice(0, 3500) + privNote + footer, add, ctx);
   return { posted: true, labels: Array.from(add) };
 }
@@ -76,7 +90,7 @@ async function post(repo, n, body, labels, ctx) {
   if (labels.size) await L.gh('POST', '/repos/' + repo + '/issues/' + n + '/labels', { labels: Array.from(labels) });
 }
 
-module.exports = { run, SYSTEM };
+module.exports = { run, SYSTEM, kbReply };
 
 if (require.main === module) {
   const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));

@@ -5,7 +5,6 @@ on:
 permissions:
   contents: read
   issues: write
-  models: read
 concurrency: { group: "bot-${{ github.event.issue.number }}", cancel-in-progress: false }
 jobs:
   reply:
